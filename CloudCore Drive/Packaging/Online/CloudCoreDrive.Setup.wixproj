@@ -1,0 +1,13 @@
+<Project Sdk="WixToolset.Sdk/6.0.2">
+  <PropertyGroup>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <OutputName>CloudCoreDriveSetup</OutputName>
+    <OutputType>Bundle</OutputType>
+    <DefineConstants>$(DefineConstants);ReleaseVersion=$(ReleaseVersion);PublisherName=$(PublisherName);PublisherUrl=$(PublisherUrl);ProductName=$(ProductName);AppMsi=$(AppMsi);DesktopMinimum=$(DesktopMinimum);CoreMinimum=$(CoreMinimum);RuntimeFile=$(RuntimeFile);RuntimeUrl=$(RuntimeUrl);RuntimeSize=$(RuntimeSize);RuntimeHash=$(RuntimeHash);WinFspMsi=$(WinFspMsi);WinFspUrl=$(WinFspUrl);WinFspVersion=$(WinFspVersion)</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="WixToolset.Bal.wixext" Version="6.0.2" />
+    <PackageReference Include="WixToolset.Netfx.wixext" Version="6.0.2" />
+    <PackageReference Include="WixToolset.Util.wixext" Version="6.0.2" />
+  </ItemGroup>
+</Project>

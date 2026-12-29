@@ -1,0 +1,32 @@
+name: CloudCore Drive verification
+on:
+  push:
+    branches: [verify/cloudcore-drive-1.0.2]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Build x64 Setup and verify the publisher
+        shell: pwsh
+        run: |
+          & './CloudCore Drive/Packaging/Build-Setup.ps1'
+      - name: Verify local SFTP and TLS WebDAV mounts in an isolated Windows session
+        shell: pwsh
+        run: |
+          $work = Join-Path $env:GITHUB_WORKSPACE 'artifacts\cloudcore-drive'
+          $engine = (Get-Item -Path "$work\build-*\app\Engine\rclone.exe").Directory.FullName
+          $msi = Join-Path $work 'dependencies\winfsp-2.2.26323.msi'
+          $lock = Get-Content './CloudCore Drive/Packaging/Dependencies.json' -Raw | ConvertFrom-Json
+          if ((Get-FileHash $msi).Hash -ne $lock.winFsp.sha256) { throw 'Unverified WinFsp MSI.' }
+          $p = Start-Process msiexec.exe -ArgumentList '/i', ('"{0}"' -f $msi), '/quiet', '/norestart' -WindowStyle Hidden -PassThru -Wait
+          if ($p.ExitCode -ne 0) { throw "WinFsp install returned $($p.ExitCode)" }
+          dotnet run --project './CloudCore Drive/Packaging/Smoke/Smoke.csproj' -c Release "-p:EngineDirectory=$engine" -- "$env:RUNNER_TEMP\mount-test"

@@ -1,0 +1,42 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:netfx="http://wixtoolset.org/schemas/v4/wxs/netfx">
+  <Package Name="$(var.ProductName)" Manufacturer="$(var.PublisherName)" Version="$(var.ReleaseVersion)"
+           UpgradeCode="4B1F8954-C0A3-4C4F-B6F4-CC92C6F16472" Scope="perMachine" Compressed="yes">
+    <SummaryInformation Description="$(var.ProductName) x64 installer" Manufacturer="$(var.PublisherName)" />
+    <Property Id="ARPURLINFOABOUT" Value="$(var.PublisherUrl)" />
+    <Property Id="ARPHELPLINK" Value="$(var.PublisherUrl)" />
+    <MajorUpgrade Schedule="afterInstallInitialize" DowngradeErrorMessage="A newer version is installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <netfx:DotNetCompatibilityCheck Property="DESKTOPRUNTIME" RuntimeType="desktop"
+                                    Platform="x64" Version="$(var.DesktopMinimum)" RollForward="latestPatch" />
+    <netfx:DotNetCompatibilityCheck Property="CORERUNTIME" RuntimeType="core"
+                                    Platform="x64" Version="$(var.CoreMinimum)" RollForward="latestPatch" />
+    <Launch Condition='Installed OR (DESKTOPRUNTIME = "0" AND CORERUNTIME = "0")'
+            Message="Run Setup.exe to install Microsoft .NET Desktop Runtime 10 (x64) and CloudCore Drive." />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="PublisherFolder" Name="$(var.PublisherName)">
+        <Directory Id="DriveFolder" Name="$(var.ProductName)" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <Feature Id="Drive" Title="$(var.ProductName)" Level="1">
+      <ComponentGroupRef Id="DriveFiles" />
+    </Feature>
+  </Package>
+  <Fragment>
+    <ComponentGroup Id="DriveFiles" Directory="DriveFolder">
+      <Files Include="!(bindpath.App)**">
+        <Exclude Files="!(bindpath.App)CloudCoreDrive.exe" />
+      </Files>
+      <Component Id="DriveExecutable" Guid="*" Bitness="always64">
+        <File Id="DriveExe" Source="!(bindpath.App)CloudCoreDrive.exe" KeyPath="yes">
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="$(var.ProductName)"
+                    WorkingDirectory="DriveFolder" Advertise="yes" />
+        </File>
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+</Wix>

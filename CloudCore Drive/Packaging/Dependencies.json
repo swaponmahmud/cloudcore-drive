@@ -1,0 +1,16 @@
+{
+  "rclone": {
+    "version": "1.76.0",
+    "sha256": "8b4fd2737ade4e70c057ef4a49deb7cffe94b0fb9d7587c189d149823f21a1dc"
+  },
+  "winFsp": {
+    "tag": "v2.2",
+    "version": "2.2.26323",
+    "sha256": "36ce01f9eedbbe6842b7fb4bedc79d7d4f71983e8aceb6877b46a07b331c7e19"
+  },
+  "desktopRuntime": {
+    "version": "10.0.15",
+    "size": 60066584,
+    "sha512": "f838960962172f1a769c49fa600e6f60f56f8d08a28e3cb878890ffc2e3a7a2e1b65697588e23efa767b8b8e8523ec01f55e875120507dde16d9a0869102dab3"
+  }
+}
